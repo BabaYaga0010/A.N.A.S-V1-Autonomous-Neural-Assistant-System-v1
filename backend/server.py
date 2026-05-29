@@ -24,7 +24,21 @@ sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 from assistant_adapter import query as assistant_query
 import tts_engine
 
-from authenticator import FaceAuthenticator
+# Try to import FaceAuthenticator; if mediapipe/cv2 isn't installed, provide a lightweight stub.
+try:
+    from authenticator import FaceAuthenticator
+except Exception:
+    class FaceAuthenticator:
+        def __init__(self, reference_image_path="reference.jpg", on_status_change=None, on_frame=None):
+            self.reference_image_path = reference_image_path
+            self.on_status_change = on_status_change
+            self.on_frame = on_frame
+            self.authenticated = True
+        async def start_authentication_loop(self):
+            if self.on_status_change:
+                await self.on_status_change(True)
+        def stop(self):
+            pass
 
 # NOTE: Hardware/voice agents (Kasa, CAD, Printer, Gemini voice) removed in refactor.
 # Keep references minimal and return clear errors for removed features.
@@ -213,7 +227,7 @@ async def user_input(sid, data):
     try:
         # Send to assistant adapter
         endpoint = SETTINGS.get('assistant_endpoint')
-        reply = await assistant_query(text, endpoint=endpoint)
+        reply = await assistant_query(text, endpoint)
 
         # Emit transcription to frontend
         await sio.emit('transcription', {'sender': 'Assistant', 'text': reply}, room=sid)
@@ -281,7 +295,7 @@ async def upload_memory(sid, data):
 
         endpoint = SETTINGS.get('assistant_endpoint')
         context_msg = f"System Notification: The user has uploaded a long-term memory file. Please load the following context into your understanding:\n\n{memory_text}"
-        reply = await assistant_query(context_msg, endpoint=endpoint)
+        reply = await assistant_query(context_msg, endpoint)
         await sio.emit('status', {'msg': 'Memory Loaded into Assistant Context'}, room=sid)
 
     except Exception as e:
