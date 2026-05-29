@@ -21,7 +21,8 @@ def get_forward_url():
         with open(SETTINGS_FILE, 'r') as f:
             data = json.load(f)
             url = data.get('assistant_endpoint')
-            if url:
+            # Avoid forwarding to this bridge itself or to the stub (prevents loop)
+            if url and url not in (STUB, f'http://{HOST}:{PORT}/query', 'http://127.0.0.1:9001/query'):
                 return url
     except Exception:
         pass
