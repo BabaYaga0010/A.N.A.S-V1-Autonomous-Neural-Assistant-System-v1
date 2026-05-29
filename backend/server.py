@@ -244,9 +244,13 @@ async def user_input(sid, data):
         await sio.emit('transcription', {'sender': 'Assistant', 'text': reply}, room=sid)
         await sio.emit('status', {'msg': 'Assistant replied'}, room=sid)
 
-        # Optionally speak via TTS stub
+        # Optionally speak via TTS engine: synthesize audio and emit base64 bytes to frontend
         try:
-            await tts_engine.speak_async(reply)
+            audio_bytes = await tts_engine.speak_async(reply)
+            if audio_bytes:
+                import base64
+                b64 = base64.b64encode(audio_bytes).decode('ascii')
+                await sio.emit('audio', {'encoding': 'wav', 'audio_b64': b64}, room=sid)
         except Exception:
             pass
 
