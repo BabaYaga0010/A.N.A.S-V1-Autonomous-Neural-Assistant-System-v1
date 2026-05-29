@@ -2,23 +2,17 @@ fastapi
 uvicorn
 python-socketio
 python-multipart
-# Google GenAI SDK (v1beta)
-google-genai
 # Computer Vision & Audio
 opencv-python
 pyaudio
 pillow
 mss
-# Browser Automation
+# Browser Automation (optional)
 playwright
-# Smart Home
-python-kasa
-# 3D Printing
-zeroconf>=0.131.0
+# Networking
 aiohttp>=3.9.0
 # Utilities
 python-dotenv
-# Face & Hand tracking
+# Face & Hand tracking (optional)
 mediapipe
-# CAD Generation
-build123d
+# Note: removed heavy/unused dependencies: google-genai, python-kasa, zeroconf, build123d
