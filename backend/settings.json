@@ -1,6 +1,6 @@
 {
     "face_auth_enabled": false,
-    "assistant_endpoint": null,
+    "assistant_endpoint": "http://127.0.0.1:9001/query",
     "tool_permissions": {
         "generate_cad": false,
         "run_web_agent": false,
