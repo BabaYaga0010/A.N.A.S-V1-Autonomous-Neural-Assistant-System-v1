@@ -137,6 +137,16 @@ async def startup_event():
     except Exception as e:
         print(f"[SERVER DEBUG] Error checking loop: {e}")
 
+    try:
+        import inspect
+        print(f"[SERVER DEBUG] assistant_query object: {assistant_query}")
+        try:
+            print(f"[SERVER DEBUG] assistant_query signature: {inspect.signature(assistant_query)}")
+        except Exception as _:
+            pass
+    except Exception as e:
+        print(f"[SERVER DEBUG] assistant_query introspect error: {e}")
+
 @app.get("/status")
 async def status():
     return {"status": "running", "service": "A.D.A Backend (refactored)"}
