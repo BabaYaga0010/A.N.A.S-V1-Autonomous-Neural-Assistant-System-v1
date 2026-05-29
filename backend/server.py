@@ -21,7 +21,7 @@ from pathlib import Path
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 
 # New assistant adapter and TTS stub
-from assistant_adapter import query as assistant_query
+from assistant_adapter import query as assistant_adapter_query
 import tts_engine
 
 # Try to import FaceAuthenticator; if mediapipe/cv2 isn't installed, provide a lightweight stub.
@@ -139,13 +139,13 @@ async def startup_event():
 
     try:
         import inspect
-        print(f"[SERVER DEBUG] assistant_query object: {assistant_query}")
+        print(f"[SERVER DEBUG] assistant_adapter_query object: {assistant_adapter_query}")
         try:
-            print(f"[SERVER DEBUG] assistant_query signature: {inspect.signature(assistant_query)}")
+            print(f"[SERVER DEBUG] assistant_adapter_query signature: {inspect.signature(assistant_adapter_query)}")
         except Exception as _:
             pass
     except Exception as e:
-        print(f"[SERVER DEBUG] assistant_query introspect error: {e}")
+        print(f"[SERVER DEBUG] assistant_adapter_query introspect error: {e}")
 
 @app.get("/status")
 async def status():
@@ -193,8 +193,8 @@ async def disconnect(sid):
 # Deprecated: start_audio (real-time Gemini audio) is no longer supported in this refactor.
 @sio.event
 async def start_audio(sid, data=None):
-    print("start_audio called but feature is removed in refactor. Use 'assistant_query' or 'user_input' events instead.")
-    await sio.emit('error', {'msg': 'start_audio removed: use assistant_query or user_input events'}, room=sid)
+    print("start_audio called but feature is removed in refactor. Use 'assistant_adapter_query' or 'user_input' events instead.")
+    await sio.emit('error', {'msg': 'start_audio removed: use assistant_adapter_query or user_input events'}, room=sid)
 
 @sio.event
 async def stop_audio(sid):
@@ -237,7 +237,7 @@ async def user_input(sid, data):
     try:
         # Send to assistant adapter
         endpoint = SETTINGS.get('assistant_endpoint')
-        reply = await assistant_query(text, endpoint)
+        reply = await assistant_adapter_query(text, endpoint)
         print(f"[SERVER DEBUG] assistant raw reply: {repr(reply)}")
 
         # Emit transcription to frontend
@@ -306,7 +306,7 @@ async def upload_memory(sid, data):
 
         endpoint = SETTINGS.get('assistant_endpoint')
         context_msg = f"System Notification: The user has uploaded a long-term memory file. Please load the following context into your understanding:\n\n{memory_text}"
-        reply = await assistant_query(context_msg, endpoint)
+        reply = await assistant_adapter_query(context_msg, endpoint)
         print(f"[SERVER DEBUG] assistant raw reply (memory upload): {repr(reply)}")
         await sio.emit('status', {'msg': 'Memory Loaded into Assistant Context'}, room=sid)
 
