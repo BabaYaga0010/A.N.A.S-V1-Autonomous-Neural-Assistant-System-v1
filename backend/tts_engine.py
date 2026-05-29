@@ -9,6 +9,7 @@ log = logging.getLogger("tts_engine")
 
 # Providers
 from tts_providers import piper as piper_provider
+from tts_providers import azure as azure_provider
 
 # Local fallback (pyttsx3)
 try:
@@ -60,7 +61,20 @@ def speak(text: str) -> bytes | None:
     settings = _load_settings()
     provider = os.environ.get('TTS_PROVIDER') or settings.get('tts_provider') or 'piper'
 
-    # If Piper configured (server URL in env or settings) try it first
+    # If Azure configured and selected, try Azure first
+    if provider == 'azure' or os.environ.get('AZURE_TTS_KEY'):
+        endpoint = os.environ.get('AZURE_TTS_ENDPOINT')
+        region = os.environ.get('AZURE_TTS_REGION')
+        key = os.environ.get('AZURE_TTS_KEY')
+        voice = settings.get('tts_voice')
+        try:
+            audio = azure_provider.synthesize(text, voice=voice, fmt='wav', endpoint=endpoint, region=region, key=key)
+            if audio:
+                return audio
+        except Exception as e:
+            log.warning('Azure synth failed, falling back: %s', e)
+
+    # If Piper configured (server URL in env or settings) try it next
     if provider == 'piper' or os.environ.get('PIPER_SERVER_URL') or settings.get('piper_server_url'):
         endpoint = os.environ.get('PIPER_SERVER_URL') or settings.get('piper_server_url')
         voice = settings.get('tts_voice')
