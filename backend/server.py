@@ -228,6 +228,7 @@ async def user_input(sid, data):
         # Send to assistant adapter
         endpoint = SETTINGS.get('assistant_endpoint')
         reply = await assistant_query(text, endpoint)
+        print(f"[SERVER DEBUG] assistant raw reply: {repr(reply)}")
 
         # Emit transcription to frontend
         await sio.emit('transcription', {'sender': 'Assistant', 'text': reply}, room=sid)
@@ -296,6 +297,7 @@ async def upload_memory(sid, data):
         endpoint = SETTINGS.get('assistant_endpoint')
         context_msg = f"System Notification: The user has uploaded a long-term memory file. Please load the following context into your understanding:\n\n{memory_text}"
         reply = await assistant_query(context_msg, endpoint)
+        print(f"[SERVER DEBUG] assistant raw reply (memory upload): {repr(reply)}")
         await sio.emit('status', {'msg': 'Memory Loaded into Assistant Context'}, room=sid)
 
     except Exception as e:
