@@ -218,7 +218,7 @@ npm run dev
 
 ## 👨‍💻 Author
 
-**Anas Belmokhtaren**  
+**baba_yaga**  
 *Cloud Computing • Azure • DevOps • AI Automation*
 
 > Bringing together OpenClaw, Azure AI, and modern desktop experiences.
