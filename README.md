@@ -1,3 +1,25 @@
+<div align="center">
+
+# A.N.A.S V1 — Autonomous Neural Assistant System
+
+**J.A.R.V.I.S-like desktop AI assistant built on OpenClaw**
+
+A modern desktop interface built on top of **OpenClaw**, combining **Azure AI Foundry**, **Azure Speech Services**, and a custom **Electron UI** to create a powerful voice-enabled AI assistant.
+
+<br />
+
+[![Electron](https://img.shields.io/badge/Electron-31-47848F?logo=electron)](https://www.electronjs.org/)
+[![React](https://img.shields.io/badge/React-18-61DAFB?logo=react)](https://reactjs.org/)
+[![Azure AI Foundry](https://img.shields.io/badge/Azure%20AI%20Foundry-0089D6?logo=microsoftazure)](https://azure.microsoft.com/products/ai-foundry)
+[![Azure Speech](https://img.shields.io/badge/Azure%20Speech-0089D6?logo=microsoftazure)](https://azure.microsoft.com/products/azure-ai-speech)
+[![Python](https://img.shields.io/badge/Python-3776AB?logo=python)](https://www.python.org/)
+[![OpenClaw](https://img.shields.io/badge/OpenClaw-000000)](https://github.com/BabaYaga0010)
+[![MIT License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
+</div>
+
+---
+
 # A.N.A.S V1 — Autonomous Neural Assistant System
 
 > A.N.A.S is a modern desktop interface built on top of **OpenClaw**, combining **Azure AI Foundry**, **Azure Speech Services**, and a custom **Electron UI** to create a powerful voice-enabled AI assistant.
